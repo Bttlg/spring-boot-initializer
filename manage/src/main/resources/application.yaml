@@ -1,0 +1,5 @@
+server:
+  port: 8105
+  shutdown: graceful
+  servlet:
+    context-path: /manage-api

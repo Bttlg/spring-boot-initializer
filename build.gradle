@@ -1,0 +1,60 @@
+import org.springframework.boot.gradle.plugin.SpringBootPlugin
+
+buildscript {
+	repositories {
+		mavenCentral()
+		gradlePluginPortal()
+	}
+	dependencies {
+		classpath "io.freefair.gradle:lombok-plugin:8.4"
+		classpath "io.spring.gradle:dependency-management-plugin:1.1.4"
+		classpath "org.springframework.boot:spring-boot-gradle-plugin:4.0.5"
+	}
+}
+
+subprojects {
+	group = 'com.hades.whitelabel'
+	version = '0.0.1-SNAPSHOT'
+
+	ext {
+		springCloudVersion = '2022.0.4'
+		springContextIndexerVersion = '5.3.20'
+		springDocVersion = '2.2.0'
+		springRetryVersion = '2.0.11'
+		springVaultVersion = '2.3.2'
+		springOpenFeignVersion = '3.1.6'
+
+		jacksonVersion = '2.21'
+		mapStructVersion = '1.4.2.Final'
+		jjwtVersion = '0.13.0'
+	}
+
+	apply plugin: 'java-library'
+	apply plugin: 'io.freefair.lombok'
+	apply plugin: 'io.spring.dependency-management'
+
+	tasks.withType(JavaCompile).configureEach {
+		options.encoding = 'UTF-8'
+		options.compilerArgs += ['-parameters']
+	}
+
+	java {
+		toolchain {
+			languageVersion = JavaLanguageVersion.of(21)
+		}
+	}
+
+	dependencyManagement {
+		imports {
+			mavenBom SpringBootPlugin.BOM_COORDINATES
+		}
+	}
+
+	repositories {
+		mavenCentral()
+	}
+
+	test {
+		useJUnitPlatform()
+	}
+}
